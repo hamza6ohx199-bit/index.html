@@ -1,0 +1,83 @@
+{
+  "users": [
+    {
+      "id": "1783246709775",
+      "username": "Mohamed",
+      "password": "123456",
+      "points": 500,
+      "cardNumber": "4296 0757 2213 5914",
+      "role": "first_judge",
+      "team": null,
+      "roomId": "1000",
+      "createdAt": "2026-07-05T10:18:29.775Z"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "1000",
+      "name": "مجلس الهرم الأكبر",
+      "members": [
+        "1783246709775"
+      ]
+    }
+  ],
+  "chores": [
+    {
+      "id": "c1",
+      "name": "🧹 تنظيف الأرضيات",
+      "name_en": "Cleaning Floors",
+      "points": 15
+    },
+    {
+      "id": "c2",
+      "name": "🍽️ غسيل المواعين",
+      "name_en": "Washing Dishes",
+      "points": 10
+    },
+    {
+      "id": "c3",
+      "name": "👕 ترتيب الملابس",
+      "name_en": "Organizing Clothes",
+      "points": 12
+    },
+    {
+      "id": "c4",
+      "name": "🛏️ ترتيب السرير",
+      "name_en": "Making the Bed",
+      "points": 5
+    },
+    {
+      "id": "c5",
+      "name": "🧽 مسح الغبار",
+      "name_en": "Dusting",
+      "points": 8
+    },
+    {
+      "id": "c6",
+      "name": "🧺 غسيل وكي الملابس",
+      "name_en": "Laundry & Ironing",
+      "points": 18
+    },
+    {
+      "id": "c7",
+      "name": "🍳 إعداد الطعام",
+      "name_en": "Cooking Meals",
+      "points": 20
+    }
+  ],
+  "battleHistory": [],
+  "systemLogs": [
+    {
+      "id": "1783246709775",
+      "action": "signup",
+      "details": "Mohamed سجل حساباً جديداً برتبة: first_judge",
+      "timestamp": "2026-07-05T10:18:29.775Z"
+    },
+    {
+      "id": "1783246709776",
+      "action": "create_room",
+      "details": "تم إنشاء مجلس الهرم الأكبر تلقائياً برقم 1000 وتعيين Mohamed حكماً له",
+      "timestamp": "2026-07-05T10:35:00.000Z"
+    }
+  ]
+}
