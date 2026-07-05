@@ -3,13 +3,24 @@
     {
       "id": "1783246709775",
       "username": "Mohamed",
-      "password": "123456",
+      "password": "12345",
       "points": 500,
       "cardNumber": "4296 0757 2213 5914",
       "role": "first_judge",
       "team": null,
       "roomId": "1000",
       "createdAt": "2026-07-05T10:18:29.775Z"
+    },
+    {
+      "id": "1783248624447",
+      "username": "HAMZA",
+      "password": "9876",
+      "points": 100,
+      "cardNumber": "5429 5090 0433 6799",
+      "role": "first_judge",
+      "team": null,
+      "roomId": "9853",
+      "createdAt": "2026-07-05T10:50:24.447Z"
     }
   ],
   "rooms": [
@@ -18,6 +29,13 @@
       "name": "مجلس الهرم الأكبر",
       "members": [
         "1783246709775"
+      ]
+    },
+    {
+      "id": "9853",
+      "name": "Hamza",
+      "members": [
+        "1783248624447"
       ]
     }
   ],
@@ -78,6 +96,18 @@
       "action": "create_room",
       "details": "تم إنشاء مجلس الهرم الأكبر تلقائياً برقم 1000 وتعيين Mohamed حكماً له",
       "timestamp": "2026-07-05T10:35:00.000Z"
+    },
+    {
+      "id": "1783248624447",
+      "action": "signup",
+      "details": "HAMZA سجل حساباً جديداً برتبة: member",
+      "timestamp": "2026-07-05T10:50:24.447Z"
+    },
+    {
+      "id": "1783248662092",
+      "action": "create_room",
+      "details": "HAMZA أنشأ مجلساً جديداً: Hamza (ID: 9853)",
+      "timestamp": "2026-07-05T10:51:02.092Z"
     }
   ]
 }

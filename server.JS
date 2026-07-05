@@ -1,8 +1,54 @@
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 const app = express();
 const port = 3000;
+
+function getLocalIP() {
+  const interfaces = os.networkInterfaces();
+  for (const name of Object.keys(interfaces)) {
+    for (const iface of interfaces[name]) {
+      if (iface.family === 'IPv4' && !iface.internal) {
+        return iface.address;
+      }
+    }
+  }
+  return 'localhost';
+}
+
+const { spawn } = require('child_process');
+let publicUrl = '';
+
+function startTunnel() {
+  console.log('[Tunnel] Starting localtunnel...');
+  const tunnel = spawn('npx', ['-y', 'localtunnel', '--port', port.toString()], { shell: true });
+
+  tunnel.stdout.on('data', (data) => {
+    const output = data.toString();
+    console.log(`[Tunnel] ${output.trim()}`);
+    const match = output.match(/your url is: (https:\/\/[a-zA-Z0-9.-]+)/);
+    if (match) {
+      publicUrl = match[1];
+      console.log(`==================================================`);
+      console.log(`الرابط العام للمشاركة خارج المنزل (الإنترنت):`);
+      console.log(`Public Link: ${publicUrl}`);
+      console.log(`==================================================`);
+    }
+  });
+
+  tunnel.stderr.on('data', (data) => {
+    console.error(`[Tunnel Error] ${data.toString()}`);
+  });
+
+  tunnel.on('close', (code) => {
+    console.log(`[Tunnel] closed with code ${code}. Restarting in 5s...`);
+    setTimeout(startTunnel, 5000);
+  });
+}
+
+// Start the tunnel helper
+startTunnel();
 
 app.use(express.json({ limit: '10mb' }));
 
@@ -77,11 +123,25 @@ app.post('/api/db', (req, res) => {
   }
 });
 
+app.get('/api/server-info', (req, res) => {
+  const localIP = getLocalIP();
+  res.json({
+    localIP: localIP,
+    serverUrl: `http://${localIP}:${port}`,
+    publicUrl: publicUrl
+  });
+});
+
 // الصفحة الرئيسية للموقع
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
 app.listen(port, () => {
-  console.log(`السيرفر شغال دلوقتي على الرابط ده: http://localhost:${port}`);
+  const localIP = getLocalIP();
+  console.log(`==================================================`);
+  console.log(`السيرفر شغال دلوقتي على الروابط دي:`);
+  console.log(`Local:    http://localhost:${port}`);
+  console.log(`Network:  http://${localIP}:${port}`);
+  console.log(`==================================================`);
 });

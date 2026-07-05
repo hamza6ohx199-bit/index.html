@@ -77,6 +77,32 @@
             border: var(--border-style);
         }
 
+        /* مؤشر مشاركة الشبكة */
+        .network-badge {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 6px;
+            background: rgba(6, 7, 19, 0.8);
+            padding: 12px 18px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: var(--border-style);
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .network-badge span.url {
+            color: var(--gold-primary);
+            font-weight: 700;
+            font-family: monospace;
+            user-select: all;
+        }
+
         .lang-btn {
             background: none;
             border: none;
@@ -269,6 +295,23 @@
         @media (max-width: 900px) {
             .dashboard-layout {
                 grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .lang-switch {
+                position: absolute;
+                top: 15px;
+                right: 15px;
+            }
+            .network-badge {
+                position: absolute;
+                top: 65px;
+                right: 15px;
+                left: auto;
+            }
+            .screen-auth {
+                margin-top: 140px;
             }
         }
 
@@ -866,6 +909,18 @@
         <button class="lang-btn" data-lang="en">EN</button>
     </div>
 
+    <!-- مؤشر مشاركة الشبكة -->
+    <div class="network-badge" id="networkBadge" style="display: none;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-weight: 700; color: var(--gold-primary);" data-key="net_share_wifi">🏠 داخل البيت (Wi-Fi):</span>
+            <span class="url" id="networkUrl">http://...</span>
+        </div>
+        <div id="publicUrlContainer" style="display: none; align-items: center; gap: 8px;">
+            <span style="font-weight: 700; color: #00f5d4;" data-key="net_share_internet">🌐 خارج البيت (الإنترنت):</span>
+            <span class="url" id="publicUrl">https://...</span>
+        </div>
+    </div>
+
     <!-- الشاشة الأولى: تسجيل الدخول -->
     <div class="screen screen-auth active" id="loginScreen">
         <h1 data-key="title">🏜️ الهرم الأكبر</h1>
@@ -877,8 +932,8 @@
         </div>
         
         <div class="input-group">
-            <label data-key="lbl_password">كلمة المرور (6 أرقام فريدة)</label>
-            <input type="password" id="loginPassword" placeholder="أدخل 6 أرقام..." maxlength="6">
+            <label data-key="lbl_password">الرقم التعريفي (من 3 إلى 5 أرقام)</label>
+            <input type="password" id="loginPassword" placeholder="أدخل رقمك التعريفي..." maxlength="5">
         </div>
         
         <button class="btn btn-gold" id="loginBtn" data-key="btn_login">🔑 تسجيل الدخول</button>
@@ -899,8 +954,8 @@
         </div>
         
         <div class="input-group">
-            <label data-key="lbl_password_new">كلمة المرور (6 أرقام فريدة)</label>
-            <input type="password" id="signupPassword" placeholder="اختر 6 أرقام غير مكررة..." maxlength="6">
+            <label data-key="lbl_password_new">الرقم التعريفي (من 3 إلى 5 أرقام)</label>
+            <input type="password" id="signupPassword" placeholder="أدخل 3-5 أرقام (أو اتركه فارغاً)..." maxlength="5">
         </div>
         
         <button class="btn btn-gold" id="signupBtn" data-key="btn_signup_submit">🚀 إنشاء العضوية</button>
@@ -1211,8 +1266,8 @@
                         <input type="text" id="adminNewUsername" placeholder="مثال: أحمد">
                     </div>
                     <div class="input-group">
-                        <label data-key="lbl_password">كلمة المرور (6 أرقام فريدة)</label>
-                        <input type="password" id="adminNewPassword" placeholder="123456" maxlength="6">
+                        <label data-key="lbl_password">الرقم التعريفي (من 3 إلى 5 أرقام)</label>
+                        <input type="password" id="adminNewPassword" placeholder="أدخل 3-5 أرقام (أو اتركه فارغاً)..." maxlength="5">
                     </div>
                     <button class="btn btn-success btn-sm" id="adminAddUserBtn" data-key="btn_add_user_submit">➕ إضافة العضو الجديد</button>
                 </div>
@@ -1294,8 +1349,8 @@
                 title: '🏜️ الهرم الأكبر',
                 login_sub: 'سجّل دخولك لإدارة منزلك هرمياً بالنقاط',
                 lbl_username: 'اسم المستخدم',
-                lbl_password: 'كلمة المرور (6 أرقام فريدة)',
-                lbl_password_new: 'كلمة المرور الجديدة (6 أرقام فريدة)',
+                lbl_password: 'الرقم التعريفي (من 3 إلى 5 أرقام)',
+                lbl_password_new: 'الرقم التعريفي الجديد (من 3 إلى 5 أرقام)',
                 btn_login: '🔑 تسجيل الدخول',
                 link_no_account: 'ليس لديك عضوية؟ أنشئ حساباً جديداً',
                 signup_title: '✨ عضوية جديدة',
@@ -1366,14 +1421,16 @@
                 adm_adjust_val: 'القيمة (موجب للإضافة / سالب للخصم)',
                 btn_adjust_pts_submit: '👥 تعديل الرصيد',
                 adm_delete_member: '🗑️ حذف العضو نهائياً من الهرم',
-                btn_delete_user_submit: '🗑️ إزالة العضو نهائياً'
+                btn_delete_user_submit: '🗑️ إزالة العضو نهائياً',
+                net_share_wifi: '🏠 داخل البيت (Wi-Fi):',
+                net_share_internet: '🌐 خارج البيت (الإنترنت):'
             },
             en: {
                 title: '🏜️ The Greatest Pyramid',
                 login_sub: 'Sign in to manage your house hierarchically with points',
                 lbl_username: 'Username',
-                lbl_password: 'Password (6 Unique Digits)',
-                lbl_password_new: 'New Password (6 Unique Digits)',
+                lbl_password: 'Identifier Number (3 to 5 digits)',
+                lbl_password_new: 'New Identifier Number (3 to 5 digits)',
                 btn_login: '🔑 Sign In',
                 link_no_account: "Don't have an account? Sign up now",
                 signup_title: '✨ New Membership',
@@ -1444,7 +1501,9 @@
                 adm_adjust_val: 'Value (Positive to add / Negative to subtract)',
                 btn_adjust_pts_submit: '👥 Adjust Balance',
                 adm_delete_member: '🗑️ Permanently Delete Member',
-                btn_delete_user_submit: '🗑️ Delete User'
+                btn_delete_user_submit: '🗑️ Delete User',
+                net_share_wifi: '🏠 Inside House (Wi-Fi):',
+                net_share_internet: '🌐 Outside House (Internet):'
             }
         };
 
@@ -1595,7 +1654,7 @@
             const username = document.getElementById('loginUsername').value.trim();
             const password = document.getElementById('loginPassword').value.trim();
             if (!username || !password) return alert(currentLang === 'ar' ? 'يرجى ملء جميع الحقول المطلوبة' : 'Please fill in all fields');
-            if (!/^\d{6}$/.test(password)) return alert(currentLang === 'ar' ? 'كلمة المرور يجب أن تكون 6 أرقام تماماً' : 'Password must be exactly 6 digits');
+            if (!/^\d{3,5}$/.test(password)) return alert(currentLang === 'ar' ? 'الرقم التعريفي يجب أن يكون من 3 إلى 5 أرقام' : 'Identifier number must be 3 to 5 digits');
 
             const user = db.users.find(u => u.username === username && u.password === password);
             if (!user) return alert(currentLang === 'ar' ? 'بيانات الدخول المدخلة غير صحيحة' : 'Invalid login credentials');
@@ -1611,19 +1670,31 @@
 
         document.getElementById('signupBtn').addEventListener('click', async () => {
             const username = document.getElementById('signupUsername').value.trim();
-            const password = document.getElementById('signupPassword').value.trim();
+            let password = document.getElementById('signupPassword').value.trim();
 
-            if (!username || !password) return alert(currentLang === 'ar' ? 'يرجى ملء كافة البيانات' : 'Please fill in all fields');
-            if (!/^\d{6}$/.test(password)) return alert(currentLang === 'ar' ? 'كلمة المرور يجب أن تتكون من 6 أرقام' : 'Password must be exactly 6 digits');
+            if (!username) return alert(currentLang === 'ar' ? 'يرجى إدخال اسم المستخدم' : 'Please enter username');
 
             // التأكد من عدم تكرار اسم العضو
             if (db.users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
                 return alert(currentLang === 'ar' ? 'اسم المستخدم هذا مسجل بالفعل بالمنظومة!' : 'This username is already taken!');
             }
 
-            // التأكد من عدم تكرار كلمة المرور
-            if (db.users.some(u => u.password === password)) {
-                return alert(currentLang === 'ar' ? 'كلمة المرور هذه مستخدمة بالفعل لعضو آخر، يرجى اختيار كلمة مرور أخرى مكونة من 6 أرقام لسرية بطاقتك.' : 'This password is already chosen by another member. Please pick a unique 6-digit password for card safety.');
+            if (password) {
+                if (!/^\d{3,5}$/.test(password)) {
+                    return alert(currentLang === 'ar' ? 'الرقم التعريفي يجب أن يتكون من 3 إلى 5 أرقام' : 'Identifier number must be between 3 and 5 digits');
+                }
+                // التأكد من عدم تكرار الرقم التعريفي
+                if (db.users.some(u => u.password === password)) {
+                    return alert(currentLang === 'ar' ? 'هذا الرقم التعريفي مستخدم بالفعل لعضو آخر، يرجى اختيار رقم آخر.' : 'This identifier number is already chosen by another member. Please pick a unique one.');
+                }
+            } else {
+                // توليد تلقائي لرقم تعريفي فريد من 4 أرقام
+                let generatedPass;
+                do {
+                    generatedPass = Math.floor(1000 + Math.random() * 9000).toString(); // 4 digits
+                } while (db.users.some(u => u.password === generatedPass));
+                password = generatedPass;
+                alert(currentLang === 'ar' ? `✨ تم توليد رقم تعريفي فريد لك: ${password}` : `✨ A unique identifier number has been generated for you: ${password}`);
             }
 
             // تحديد ما إذا كان أول مستخدم بالمنظومة ليكون هو الحكم الأول تلقائياً
@@ -2138,16 +2209,29 @@
         // إضافة مستخدم يدوياً بواسطة الحكم
         document.getElementById('adminAddUserBtn').addEventListener('click', async () => {
             const name = document.getElementById('adminNewUsername').value.trim();
-            const pass = document.getElementById('adminNewPassword').value.trim();
+            let pass = document.getElementById('adminNewPassword').value.trim();
 
-            if (!name || !pass) return alert('أدخل البيانات كاملة');
-            if (!/^\d{6}$/.test(pass)) return alert('كلمة المرور يجب أن تكون 6 أرقام');
+            if (!name) return alert('يرجى إدخال اسم المستخدم الجديد');
             
             if (db.users.some(u => u.username.toLowerCase() === name.toLowerCase())) {
                 return alert('اسم المستخدم مكرر ومسجل مسبقاً');
             }
-            if (db.users.some(u => u.password === pass)) {
-                return alert('كلمة المرور هذه مستخدمة لعضو آخر');
+
+            if (pass) {
+                if (!/^\d{3,5}$/.test(pass)) {
+                    return alert('الرقم التعريفي يجب أن يكون من 3 إلى 5 أرقام');
+                }
+                if (db.users.some(u => u.password === pass)) {
+                    return alert('الرقم التعريفي هذا مستخدم بالفعل لعضو آخر');
+                }
+            } else {
+                // توليد تلقائي لرقم تعريفي فريد من 4 أرقام
+                let generatedPass;
+                do {
+                    generatedPass = Math.floor(1000 + Math.random() * 9000).toString(); // 4 digits
+                } while (db.users.some(u => u.password === generatedPass));
+                pass = generatedPass;
+                alert(`✨ تم توليد رقم تعريفي فريد للعضو: ${pass}`);
             }
 
             const newUser = {
@@ -2289,9 +2373,41 @@
             });
         });
 
+        async function loadServerInfo() {
+            try {
+                const res = await fetch(getApiUrl('/api/server-info'));
+                if (res.ok) {
+                    const info = await res.json();
+                    if (info) {
+                        let hasContent = false;
+                        if (info.serverUrl) {
+                            document.getElementById('networkUrl').innerText = info.serverUrl;
+                            hasContent = true;
+                        }
+                        if (info.publicUrl) {
+                            document.getElementById('publicUrl').innerText = info.publicUrl;
+                            document.getElementById('publicUrlContainer').style.display = 'flex';
+                            hasContent = true;
+                        } else {
+                            document.getElementById('publicUrlContainer').style.display = 'none';
+                        }
+                        if (hasContent) {
+                            document.getElementById('networkBadge').style.display = 'flex';
+                        }
+                    }
+                }
+            } catch(e) {
+                console.warn('⚠️ تعذر تحميل معلومات السيرفر للربط الخارجي:', e);
+            }
+        }
+
+        // Poll server info periodically to get the public URL if it starts late
+        setInterval(loadServerInfo, 5000);
+
         // ===== تهيئة الصفحة عند التحميل =====
         window.onload = async function() {
             await loadDB();
+            loadServerInfo();
             initThreeScene();
             
             const saved = localStorage.getItem('pyramid_user');
